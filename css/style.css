@@ -1,0 +1,775 @@
+/* ==========================================================================
+   TEMA GLOBAL (CSS VARIABLES)
+   Warna background, font, border, dan hero section baru
+   ========================================================================== */
+:root {
+    /* Warna Tema */
+    --bg-main: #6a0400;             /* Maroon Utama Website */
+    --bg-hero: #510300;             /* Maroon Lebih Gelap untuk Hero Header Section */
+    --bg-card-dark: #3c0000;        /* Maroon Gelap untuk Kad/Kotak */
+    --bg-card-light: #510505;       /* Maroon Sederhana (Biodata/Education) */
+    --bg-nav: #eca520;              /* Kuning Navigation Bar */
+    --bg-footer: #340c0c;           /* Coklat Gelap Footer */
+    
+    /* Warna Tulisan */
+    --text-primary: #ffffff;        /* Tulisan Putih */
+    --text-accent: #e5a914;         /* Tulisan Kuning Mustard */
+    --text-dark: #460915;           /* Tulisan Gelap untuk Logo */
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --text-hover: #ce032c;          /* Warna Merah bila hover menu nav */
+
+    /* Font Styles */
+    --font-sans: 'Poppins', sans-serif;
+    --font-cursive: 'Alex Brush', cursive;
+    --font-typewriter: 'Special Elite', cursive; /* Font mesin taip hover */
+
+    /* Borders & Radius */
+    --border-accent: 1px solid rgba(229, 169, 20, 0.3);
+    --border-profile: 4px solid #e5a914;
+    --radius-large: 30px;           /* Untuk Gallery & Family Card */
+    --radius-medium: 16px;          /* Untuk Biodata & Education Card */
+}
+
+/* ==========================================================================
+   1. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+}
+
+/* KUNCI 1: Paksa bar skrol kanan sentiasa standby supaya skrin tak lari saiz */
+html {
+    overflow-y: scroll;
+}
+
+body {
+    background-color: var(--bg-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* FIXED: Ditukar dari margin-top 140px ke padding-top supaya tidak menolak kotak Hero Maroon */
+.container {
+    max-width: 1100px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+/* Tambahan padding atas khas untuk halaman yang tiada Hero Header (seperti Home) */
+body:not(:has(.hero-header-section)) .container {
+    padding-top: 140px;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* BARU: HERO HEADER SECTION (SERAGAM UNTUK BIODATA & 4 PAGE LAIN) */
+.hero-header-section {
+    background-color: var(--bg-hero);
+    padding: 180px 20px 60px 20px;   /* Padding atas dilebihkan demi melepas Navbar Fixed */
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    animation: pageFadeIn 0.5s ease-in-out;
+}
+
+/* FIXED: Kelas disatukan untuk menjamin 100% rupa bentuk tulisan & garisan bawah kekal sama */
+.biodata-title, 
+.education-title, 
+.dreamplace-title, 
+.gallery-title, 
+.family-title, 
+.experience-title, 
+.contact-title,
+.hero-main-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* Menghasilkan garisan hiasan kuning emas di bawah tulisan */
+.biodata-title::after, 
+.education-title::after, 
+.dreamplace-title::after,
+.gallery-title::after,
+.family-title::after,
+.experience-title::after,
+.contact-title::after,
+.hero-main-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--text-accent);
+    margin: 12px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   2. FIXED NAVIGATION BAR & FOOTER
+   ========================================================================== */
+header {
+    background-color: var(--bg-nav);
+    position: fixed;
+    width: 100%;
+    height: 90px;              /* KUNCI 2: Pastikan tinggi header mati 90px */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.05);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;           /* Padding atas bawah dipadam supaya ikut tinggi header */
+    height: 100%;              /* Paksa ikut tinggi header */
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 2.8rem;         /* Dikecilkan sikit biar muat cantik dalam kotak 90px */
+    line-height: 90px;         /* KUNCI 3: Paksa teks logo duduk tengah tanpa heret layout */
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    height: 90px;              /* Paksa menu nav ikut tinggi header */
+    align-items: center;
+}
+
+.nav-links li { margin-left: 20px; }
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95rem;
+    font-weight: 800;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-hover);
+}
+
+footer {
+    background-color: var(--bg-footer);
+    color: var(--text-primary);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   3. ARTISTIC PIRING HOMEPAGE LAYOUT
+   ========================================================================== */
+.artistic-homepage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 20px 0;
+}
+
+.piring-showcase {
+    position: relative;
+    width: 80%;
+    max-width: 650px;
+    height: 650px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.piring-disk {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+}
+
+.portfolio-text {
+    position: absolute;
+    font-family: var(--font-cursive);
+    font-size: 11rem !important;
+    font-weight: 100 !important;
+    color: var(--text-primary);
+    z-index: 20;
+    white-space: nowrap;
+    transform: rotate(-20deg) !important;
+    pointer-events: none;
+    text-shadow: 2px 2px 0px #4d4646, -2px -2px 0px #ffffff;
+}
+
+.meta-text {
+    position: absolute;
+    right: 1%;
+    top: 50%;
+    text-align: right;
+    z-index: 1;
+}
+
+.year-label {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #340404;
+    display: block;
+}
+
+/* ==========================================================================
+   4. BIODATA PAGE
+   ========================================================================== */
+.biodata-section {
+    padding: 40px 0;
+    animation: pageFadeIn 0.6s ease-in-out;
+}
+
+.biodata-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 35px;
+    margin-top: 50px;
+}
+
+.biodata-card {
+    background-color: var(--bg-card-light);
+    border: 1px solid #6b0c0c;
+    padding: 35px;
+    border-radius: var(--radius-medium);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.left-profile-card { text-align: center; }
+
+.profile-circle {
+    width: 280px;
+    height: 330px;
+    margin: 0 auto 25px auto;
+    border-radius: 10%;
+    overflow: hidden;
+    border: var(--border-profile);
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.left-profile-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.profile-sub {
+    font-size: 0.95rem;
+    color: var(--text-accent);
+    font-weight: 500;
+}
+
+.biodata-right-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+info-card h3 {
+    font-size: 1.3rem;
+    color: var(--text-accent);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #6b0c0c;
+    text-transform: uppercase;
+}
+
+.biodata-table { width: 100%; border-collapse: collapse; }
+
+.biodata-table td {
+    padding: 14px 8px;
+    font-size: 0.98rem;
+    vertical-align: top;
+    color: var(--text-primary);
+    border-bottom: 1px solid rgba(107, 12, 12, 0.4);
+}
+
+.biodata-table tr:last-child td { border-bottom: none; }
+
+.biodata-table td:first-child {
+    width: 32%;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   5. EXPERIENCE PAGE
+   ========================================================================== */
+.experience-section { padding: 30px 0; text-align: center; }
+
+.experience-subtitle, .dreamplace-subtitle, .family-subtitle, .gallery-subtitle {
+    color: var(--text-accent);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+.exp-list-container {
+    max-width: 900px;
+    margin: 30px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.exp-card {
+    background-color: var(--bg-card-dark);
+    border: var(--border-accent);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    display: flex;
+    text-align: left;
+}
+
+.exp-img-box {
+    width: 300px;
+    height: 220px;
+    flex-shrink: 0;
+}
+
+.exp-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.exp-text-box {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.exp-year {
+    color: var(--text-accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.exp-text-box h3 {
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    margin: 5px 0;
+}
+
+.exp-location {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.exp-caption {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   6. EDUCATION PAGE STYLES
+   ========================================================================== */
+.education-section {
+    padding: 40px 0;
+    animation: pageFadeIn 0.6s ease-in-out;
+}
+
+.education-visual-container {
+    max-width: 900px;
+    margin: 50px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.edu-visual-card {
+    background-color: var(--bg-card-light);
+    border: 1px solid #6b0c0c;
+    border-radius: var(--radius-medium);
+    display: flex;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.edu-visual-card:hover { transform: translateY(-5px); }
+
+.current-edu { border: 1px solid var(--text-accent); }
+
+.edu-img-box {
+    width: 30%;
+    min-width: 220px;
+    position: relative;
+    background-color: var(--bg-card-dark);
+}
+
+.edu-img { width: 100%; height: 100%; object-fit: cover; }
+
+.edu-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--text-accent);
+    color: var(--bg-card-dark);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.edu-text-box {
+    width: 70%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.edu-year {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-accent);
+}
+
+.edu-text-box h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin: 6px 0;
+}
+
+.edu-level {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.edu-details { color: var(--text-primary); font-size: 0.95rem; }
+
+/* ==========================================================================
+   7. DREAMPLACE PAGE STYLES
+   ========================================================================== */
+.dreamplace-section {
+    padding: 40px 0;
+    animation: pageFadeIn 0.6s ease-in-out;
+}
+
+.dreamplace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.dream-card {
+    background-color: var(--bg-card-light);
+    border: 1px solid #6b0c0c;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+
+.dream-card:hover { transform: translateY(-10px); border-color: var(--text-accent); }
+
+.dream-img-box { width: 100%; height: 250px; overflow: hidden; }
+
+.dream-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+
+.dream-card:hover .dream-img { transform: scale(1.1); }
+
+.dream-info { padding: 25px; }
+
+.dream-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--bg-card-dark);
+    background-color: var(--text-accent);
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.dream-info h3 { color: var(--text-primary); font-size: 1.4rem; margin-bottom: 10px; }
+
+.dream-info p { font-size: 0.92rem; color: rgba(255, 255, 255, 0.8); }
+
+/* ==========================================================================
+   8. GALLERY & 9. FAMILY PAGE MASONRY GRID
+   ========================================================================== */
+.gallery-immersive-wrapper, .family-immersive-wrapper {
+    width: 100%;
+    padding: 40px 40px 60px 40px;
+    animation: pageFadeIn 0.8s ease-in-out;
+}
+.gallery-header-text, .family-header-text { text-align: center; }
+
+.gallery-immersive-grid, .family-random-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: 240px;
+    grid-auto-flow: dense;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.dream-gallery-card, .fam-mix-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-large);
+    background-color: var(--bg-card-dark);
+    border: 1px solid rgba(229, 169, 20, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.dream-gallery-card.wide, .fam-mix-card.wide { grid-column: span 2; }
+.dream-gallery-card.tall, .fam-mix-card.tall { grid-row: span 2; }
+
+.dream-gallery-card img, .dream-gallery-card video, .fam-mix-card img {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; display: block;
+}
+
+.dream-gallery-card:hover, .fam-mix-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--text-accent);
+}
+.dream-gallery-card:hover img, .fam-mix-card:hover img { transform: scale(1.1); }
+
+.thought-overlay, .fam-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(60, 5, 5, 0.9);
+    display: flex; justify-content: center; align-items: center;
+    padding: 30px; opacity: 0; transition: opacity 0.4s ease;
+}
+.thought-overlay { pointer-events: none; }
+
+.dream-gallery-card:hover .thought-overlay, .fam-mix-card:hover .fam-overlay {
+    opacity: 1;
+}
+
+.random-thought, .fam-thought {
+    color: var(--text-accent);
+    font-family: var(--font-typewriter);
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.5;
+    transform: scale(0.8);
+    transition: transform 0.4s ease;
+}
+.dream-gallery-card:hover .random-thought, .fam-mix-card:hover .fam-thought {
+    transform: scale(1);
+}
+
+.family-main-portrait-card {
+    width: 100%;
+    background-color: var(--bg-card-dark);
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    border: 2px solid var(--text-accent);
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+.main-portrait-img-box { width: 100%; height: 750px; overflow: hidden; }
+.main-portrait-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.family-main-portrait-card:hover .main-portrait-img { transform: scale(1.02); }
+
+.main-portrait-info {
+    padding: 30px; text-align: center;
+    background: linear-gradient(to top, #220101, var(--bg-card-dark));
+}
+.family-master-tag {
+    display: inline-block; font-size: 0.8rem; text-transform: uppercase;
+    color: var(--bg-card-dark); background-color: var(--text-accent);
+    padding: 5px 18px; border-radius: 20px; font-weight: 700; margin-bottom: 12px;
+}
+.main-portrait-info h3 { color: var(--text-primary); font-size: 1.8rem; margin-bottom: 8px; }
+.main-portrait-info p { color: rgba(255, 255, 255, 0.9); font-style: italic; }
+
+.family-section-subtitle {
+    color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin-bottom: 25px;
+    border-left: 4px solid var(--text-accent); padding-left: 15px;
+}
+
+/* ==========================================================================
+   10. CONTACT PAGE (SIMPLE SOCIAL ICONS GRID)
+   ========================================================================== */
+.contact-social-section { padding: 40px 0; text-align: center; }
+
+.social-icons-container {
+    display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+    max-width: 800px; margin: 30px auto 0 auto;
+}
+
+.social-icon-card {
+    background-color: var(--bg-card-dark);
+    border: 1px solid rgba(229, 169, 20, 0.4);
+    border-radius: 15px; padding: 25px; width: 500px;
+    text-decoration: none; color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+.social-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 15px; }
+.social-icon-card h4 { color: var(--text-accent); font-size: 1.1rem; margin-bottom: 5px; }
+.social-icon-card p { font-size: 0.85rem; opacity: 0.8; }
+.social-icon-card:hover { transform: translateY(-5px); border-color: var(--text-primary); background-color: var(--bg-card-light); }
+
+/* ==========================================================================
+   11. RESPONSIVE DESIGN (UNIVERSAL ADAPTATION VIEW)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. MOD TABLET & IPAD (Skrin Sederhana: 769px hingga 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    header {
+        height: auto !important;
+        position: fixed !important;
+    }
+    nav {
+        flex-direction: column !important;
+        gap: 10px !important;
+        padding: 15px 20px !important;
+    }
+    .logo {
+        font-size: 2.5rem !important;
+        line-height: normal !important;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    .nav-links {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        height: auto !important;
+        gap: 8px 15px !important;
+    }
+    .nav-links li {
+        margin: 0 !important;
+    }
+    .nav-links a {
+        font-size: 0.9rem !important;
+    }
+    /* Jarak kandungan untuk Tablet supaya tajuk putih tak tenggelam */
+    body:not(:has(.hero-header-section)) .container { 
+        padding-top: 160px !important; 
+    }
+    .hero-header-section { 
+        padding: 180px 20px 40px 20px !important; 
+    }
+    .biodata-grid {
+        grid-template-columns: 1fr; /* Tablet pun kita tukar 1 column biar tak sempit */
+        gap: 30px;
+    }
+    .piring-showcase { max-width: 450px; height: 450px; }
+    .portfolio-text { font-size: 8rem !important; }
+}
+
+/* --------------------------------------------------------------------------
+   B. MOD SMARTPHONE (Skrin Kecil: 768px dan ke bawah - Macam dalam gambar hang)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    header {
+        height: auto !important; 
+        position: fixed !important;
+    }
+    
+    nav { 
+        flex-direction: column !important; 
+        gap: 8px !important; 
+        padding: 12px 10px !important; 
+        height: auto !important; 
+    }
+
+    .logo {
+        line-height: normal !important;
+        font-size: 2rem !important; 
+        margin-bottom: 2px !important;
+        text-align: center;
+    }
+
+    .nav-links {
+        display: flex !important;
+        flex-wrap: wrap !important; 
+        justify-content: center !important;
+        height: auto !important;
+        gap: 6px 12px !important; 
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .nav-links li { 
+        margin: 0 !important; 
+    }
+
+    .nav-links a {
+        font-size: 0.85rem !important; 
+        font-weight: 700 !important;
+    }
+
+    /* Jarak kandungan untuk Phone supaya tajuk putih terkeluar sepenuhnya */
+    body:not(:has(.hero-header-section)) .container { 
+        padding-top: 150px !important; 
+    }
+    
+    .hero-header-section { 
+        padding: 170px 15px 30px 15px !important; 
+    }
+    
+    /* Layout & Font Scale untuk Mobile */
+    .piring-showcase { max-width: 320px; height: 320px; }
+    .portfolio-text { font-size: 4.5rem !important; transform: rotate(-25deg) !important; }
+    .meta-text { right: 0%; top: 52%; }
+    .biodata-grid { grid-template-columns: 1fr; gap: 25px; }
+    
+    .biodata-title, .education-title, .dreamplace-title, .gallery-title, .family-title, .experience-title, .contact-title, .hero-main-title { 
+        font-size: 1.8rem !important; 
+    }
+    
+    .exp-card, .edu-visual-card { flex-direction: column; }
+    .exp-img-box, .edu-img-box { width: 100%; height: 200px; }
+    .edu-text-box { width: 100%; padding: 20px; }
+    .edu-text-box h3 { font-size: 1.15rem; }
+    
+    /* === HANG TENGOK SINI! KOD BARU LOGO SEKOLAH DAH DISELiTKAN KAT SINI === */
+    .edu-img { 
+        width: 100% !important; 
+        height: 100% !important; 
+        object-fit: cover !important; 
+        display: block !important;
+    }
+    /* ===================================================================== */
+
+    .dream-card { margin: 0 10px; }
+    .gallery-immersive-wrapper, .family-immersive-wrapper { padding: 20px 15px; }
+    .gallery-immersive-grid, .family-random-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); grid-auto-rows: 130px; gap: 12px; }
+    .family-main-portrait-card, .fam-mix-card, .dream-gallery-card { border-radius: 15px; }
+    .main-portrait-img-box { height: 260px; }
+    .dream-gallery-card.wide, .fam-mix-card.wide { grid-column: span 1; }
+    .social-icons-container { gap: 15px; }
+    .social-icon-card { width: 100%; padding: 15px; }
+}
